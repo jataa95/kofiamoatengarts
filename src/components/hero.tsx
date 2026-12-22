@@ -5,40 +5,40 @@ import { useState } from "react";
 import { heroWalls, work, type Slug } from "@/data/works";
 import { useGallery } from "./gallery";
 
+/**
+ * A full-width row of strips, one per painting. The open strip shows the whole
+ * painting and lends its colour to the wall; the others show a slice of theirs.
+ */
 export function Hero() {
-  const [slug, setSlug] = useState<Slug>(heroWalls[0]);
+  const [slug, setSlug] = useState<Slug>(heroWalls[0].slug);
   const { open } = useGallery();
   const current = work(slug);
 
   return (
     <section id="top" className="hero" data-ink={current.ink} style={{ backgroundColor: current.wall }}>
-      <nav className="nav" aria-label="Main">
-        <a href="#works">Works</a>
-        <a href="#denim">Denim</a>
-        <a href="#artist">Artist</a>
-        <a href="#index">Index</a>
-        <a href="#enquire">Enquire</a>
-      </nav>
-      <h1><span>Kofi</span> <span>Amoateng</span></h1>
-      <button type="button" className="hero__stage" onClick={() => open(slug)} aria-label={`View ${current.title}`}>
-        {heroWalls.map((s, i) => {
+      <h1>Kofi Amoateng</h1>
+      <div className="hero__line">
+        <p>Charcoal figures on walls of pure colour, painted in Accra, Ghana.</p>
+        <p className="hero__title" aria-live="polite">{current.title}</p>
+      </div>
+      <div className="frieze">
+        {heroWalls.map(({ slug: s, face }, i) => {
           const w = work(s);
           return (
-            <Image key={s} src={`/works/${s}.webp`} alt={s === slug ? w.alt : ""} aria-hidden={s !== slug} data-on={s === slug} width={w.w} height={w.h} preload={i === 0} loading={i === 0 ? undefined : "lazy"} />
+            <button
+              key={s}
+              type="button"
+              data-open={s === slug}
+              aria-label={`View ${w.title}`}
+              style={{ "--r": w.w / w.h, "--i": i, "--face": face, backgroundColor: w.wall } as React.CSSProperties}
+              onPointerEnter={(e) => { if (e.pointerType === "mouse") setSlug(s); }}
+              onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setSlug(s); }}
+              onClick={() => (s === slug ? open(s) : setSlug(s))}
+            >
+              <Image src={`/works/${s}.webp`} alt="" width={w.w} height={w.h} loading="eager" fetchPriority={i === 0 ? "high" : "auto"} />
+            </button>
           );
         })}
-      </button>
-      <div className="hero__foot">
-        <p>Charcoal figures on walls of pure colour. Painted in Accra, Ghana.</p>
-        <fieldset className="swatches">
-          <legend>Pick a wall</legend>
-          {heroWalls.map((s) => (
-            <label key={s} style={{ backgroundColor: work(s).wall }} title={work(s).title}>
-              <input type="radio" name="wall" value={s} checked={s === slug} onChange={() => setSlug(s)} aria-label={work(s).title} />
-            </label>
-          ))}
-        </fieldset>
-        <p className="hero__title" aria-live="polite">{current.title}</p>
       </div>
     </section>
   );

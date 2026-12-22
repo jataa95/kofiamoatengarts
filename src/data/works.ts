@@ -55,7 +55,15 @@ export const hang: Slug[][] = [
   ["pamper-me", "tenderness", "catch-a-breeze"],
   ["how-do-i-look", "naa-princess"],
 ];
-export const heroWalls: Slug[] = ["tenderness", "bound-by-love", "coral-beads", "unwilted-flower", "even-men-need-carrying", "akuaba"];
+/** Strips in the hero. `face` is how far across the painting the strip is centred. */
+export const heroWalls: { slug: Slug; face: string }[] = [
+  { slug: "tenderness", face: "53%" },
+  { slug: "bound-by-love", face: "60%" },
+  { slug: "coral-beads", face: "70%" },
+  { slug: "unwilted-flower", face: "50%" },
+  { slug: "even-men-need-carrying", face: "47%" },
+  { slug: "akuaba", face: "49%" },
+];
 
 export const instagram = "https://www.instagram.com/kofiamoateng_art/";
 export const instagramDm = "https://ig.me/m/kofiamoateng_art";

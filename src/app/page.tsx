@@ -2,6 +2,7 @@ import { Catalogue } from "@/components/catalogue";
 import { Enquiry } from "@/components/enquiry";
 import { GalleryProvider, MovingWall, Painting } from "@/components/gallery";
 import { Hero } from "@/components/hero";
+import { Nav } from "@/components/nav";
 import { companion, denim, hang, instagram, work, type Slug } from "@/data/works";
 
 function Spoken({ slug, flip = false }: { slug: Slug; flip?: boolean }) {
@@ -20,6 +21,7 @@ function Spoken({ slug, flip = false }: { slug: Slug; flip?: boolean }) {
 export default function Home() {
   return (
     <GalleryProvider>
+      <Nav />
       <main>
         <Hero />
 
